@@ -7,6 +7,7 @@ Individual workshop by **Anas Mokayad**. This part extends the completed Part 1 
 Part 1 was developed by Group 4 (Anas, Jay, Tuku, Carl and Padma) in the [original team repository](https://github.com/jackaldzn-blip/ecommerce-platform-jpa). Its source code, commit history and documentation are preserved in this repository. The `main` branch is the completed Part 1 baseline; Part 2 development takes place on `feature/jpa-part2`.
 
 - [Part 2 tasks and progress](docs/PART2_TASKS.md)
+- [Part 2 workshop report](docs/PART2_REPORT.md)
 - [Part 1 workshop report](docs/WORKSHOP_REPORT.md)
 - [Individual development workflow](CONTRIBUTING.md)
 
@@ -35,12 +36,12 @@ Use a separate local database named `ecommerce_jpa_part2` to avoid changing the 
 ```powershell
 $env:DB_URL = "jdbc:mysql://127.0.0.1:3306/ecommerce_jpa_part2"
 $env:DB_USERNAME = "your_local_user"
-$credential = Get-Credential -UserName $env:DB_USERNAME -Message "Enter MySQL password"
-$env:DB_PASSWORD = $credential.GetNetworkCredential().Password
+$password = Read-Host "Enter MySQL password" -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $password).Password
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=mysql"
 ```
 
-The existing MySQL profile uses Hibernate schema update for development. Do not commit credentials. Remove the password from the current PowerShell session with `Remove-Item Env:DB_PASSWORD` when finished.
+Run all commands in the same PowerShell session because environment variables are session-specific. The MySQL profile uses Hibernate schema update for development. Do not commit credentials. Remove the password from the current PowerShell session with `Remove-Item Env:DB_PASSWORD` when finished.
 
 ## Demo catalog
 

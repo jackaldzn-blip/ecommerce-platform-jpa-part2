@@ -12,7 +12,7 @@
 
 ## 2. Entities and ORM mapping
 
-Catalog, promotions and order management passed local Maven verification. Data seeding has been implemented; local verification is pending.
+All implementation phases passed local Maven verification.
 
 - [x] Category: identifier and name.
 - [x] Product: identifier, name, image URL collection, price and mandatory category.
@@ -45,18 +45,19 @@ Catalog, promotions and order management passed local Maven verification. Data s
 
 ## 4. Data seeding
 
-- [ ] Insert initial categories before products.
-- [ ] Link each product to an existing category.
-- [ ] Ensure repeated startup does not create duplicates.
+- [x] Insert initial categories before products.
+- [x] Link each product to an existing category.
+- [x] Ensure repeated startup does not create duplicates.
 
 ## 5. Verification and submission
 
 - [x] Verify entity constraints, mapping ownership, cascading, orphan removal, required repository methods and the order business rule.
 - [x] Verify recorded purchase prices are independent of later product price changes.
-- [ ] Verify the N+1 loading strategy and idempotent data seeding.
-- [ ] Run Maven verification and record actual results.
-- [ ] Run the application with the MySQL profile and inspect the generated schema and seeded data.
-- [ ] Complete descriptive commits and final documentation.
-- [ ] Push the completed feature branch and submit its link.
+- [x] Verify the N+1 loading strategy and idempotent data seeding.
+- [x] Run Maven verification and record actual results.
+- [x] Run the application with the MySQL profile and inspect the generated schema and seeded data.
+- [x] Complete descriptive commits and final documentation.
+- [x] Push the completed feature branch.
+- [ ] Submit the branch link to the instructor.
 
-Verification results will be recorded after execution; unchecked tasks are not yet claimed as complete.
+See the [Part 2 workshop report](PART2_REPORT.md) for implementation and verification results.
