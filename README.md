@@ -1,60 +1,47 @@
-# E-commerce Platform JPA — Group 4
+# E-commerce Platform JPA — Part 2
 
-Spring Boot / Spring Data JPA workshop, Part 1. The workshop builds the customer, address and user profile persistence foundation with one-to-one relationships. 
+Individual workshop by **Anas Mokayad**. This part extends the completed Part 1 persistence foundation with a product catalog, promotions and orders.
 
-- [Workshop requirements](docs/WORKSHOP.md)
-- [Task assignments and checklist](docs/TASKS.md)
-- [Contribution workflow](CONTRIBUTING.md)
-- [Workshop report](docs/WORKSHOP_REPORT.md)
+## Project history
 
-## Team
+Part 1 was developed by Group 4 (Anas, Jay, Tuku, Carl and Padma) in the [original team repository](https://github.com/jackaldzn-blip/ecommerce-platform-jpa). Its source code, commit history and documentation are preserved in this repository. The `main` branch is the completed Part 1 baseline; Part 2 development takes place on `feature/jpa-part2`.
 
-| Member | GitHub |
-| --- | --- |
-| Anas (team lead) | [@jackaldzn-blip](https://github.com/jackaldzn-blip) |
-| Jay | [@JayB111](https://github.com/JayB111) |
-| Tuku | [@tukue](https://github.com/tukue) |
-| Carl | [@Matojotam](https://github.com/Matojotam) |
-| Padma | [@Padmaqaauto](https://github.com/Padmaqaauto) |
+- [Part 2 tasks and progress](docs/PART2_TASKS.md)
+- [Part 1 workshop report](docs/WORKSHOP_REPORT.md)
+- [Individual development workflow](CONTRIBUTING.md)
 
-## Setup
+## Local setup
 
-JDK **25** (Temurin recommended), Git and optionally MySQL. Spring Boot 4.2.0 and Maven Wrapper are supplied by the project generated with Spring Initializr.
+Use JDK 25 and the supplied Maven Wrapper. From the project directory in PowerShell:
 
 ```powershell
-git clone https://github.com/jackaldzn-blip/ecommerce-platform-jpa.git
-cd ecommerce-platform-jpa
 java -version
-.\mvnw.cmd clean verify
+git status
 .\mvnw.cmd spring-boot:run
 ```
 
-On Linux/macOS, use `bash ./mvnw` instead of `.\mvnw.cmd`.
+The default profile uses H2 in memory. Stop the application with Ctrl+C. To run the automated verification suite separately:
 
-The default H2 in-memory database needs no installation. Data is temporary; the schema is recreated for each application lifecycle. Tests use an isolated H2 database. Part 1 is a persistence-layer foundation; it has no service layer, REST endpoints or application UI.
+```powershell
+.\mvnw.cmd clean verify
+```
+
+On Linux/macOS, substitute `bash ./mvnw` for `.\mvnw.cmd`.
 
 ## MySQL development
 
-Create a local database named `ecommerce_jpa` and grant your local development user privileges on that database. Do not use a production database. The mysql profile uses Hibernate schema update for development only.
-
-Set environment variables in PowerShell. Use your own local database username and enter its password at the credential prompt:
+Use a separate local database named `ecommerce_jpa_part2` to avoid changing the Part 1 database. Create it and grant your local development user access before running the application:
 
 ```powershell
-$env:DB_URL = "jdbc:mysql://127.0.0.1:3306/ecommerce_jpa"
+$env:DB_URL = "jdbc:mysql://127.0.0.1:3306/ecommerce_jpa_part2"
 $env:DB_USERNAME = "your_local_user"
 $credential = Get-Credential -UserName $env:DB_USERNAME -Message "Enter MySQL password"
 $env:DB_PASSWORD = $credential.GetNetworkCredential().Password
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=mysql"
 ```
 
-A successful startup shows the mysql profile, a HikariPool connection using MySQL Connector/J, MySQLDialect and the application startup message. Stop the application with Ctrl+C. Do not commit credentials; remove the session password with `Remove-Item Env:DB_PASSWORD` when finished. Tests should run using the default H2 configuration without activating mysql.
+The existing MySQL profile uses Hibernate schema update for development. Do not commit credentials. Remove the password from the current PowerShell session with `Remove-Item Env:DB_PASSWORD` when finished.
 
-## Verification
+## Scope
 
-Run `./mvnw clean verify` to test the application (or `.\mvnw.cmd clean verify` on Windows). Tests use H2. For MySQL schema verification and the workshop results, see the [workshop report](docs/WORKSHOP_REPORT.md).
-
-## Git workflow
-
-Start task branches from `feature/jpa-part1`, using `feature/jpa-part1-<task>` (for example, `feature/jpa-part1-customer`). Use the workshop part and task name, not a person's name. Future parts follow `feature/jpa-part<N>` for integration and `feature/jpa-part<N>-<task>` for task branches. Submit pull requests to that integration branch; the lead coordinates the final merge into main. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-GitHub Actions runs the Maven verification build with Java 25 on relevant pushes and pull requests.
+Part 2 focuses on JPA entities, relationships, repositories, initial data and persistence verification. REST APIs, services and a user interface are outside the current workshop scope.
