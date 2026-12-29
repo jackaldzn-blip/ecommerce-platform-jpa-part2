@@ -12,11 +12,11 @@
 
 ## 2. Entities and ORM mapping
 
-Catalog entities and repositories have been implemented; verification of the new code is pending.
+Catalog development passed local Maven verification. Promotions have been implemented; local verification is pending.
 
-- [ ] Category: identifier and name.
-- [ ] Product: identifier, name, image URL collection, price and mandatory category.
-- [ ] Product → Category: explicit fetch strategy and `category_id`; optional inverse products collection.
+- [x] Category: identifier and name.
+- [x] Product: identifier, name, image URL collection, price and mandatory category.
+- [x] Product → Category: explicit fetch strategy and `category_id`; optional inverse products collection.
 - [ ] Promotion: identifier, unique code, start and end dates.
 - [ ] Product ↔ Promotion: Product owns the join table `products_promotions` (product_id, promotion_id), explicit fetch and no CascadeType.ALL.
 - [ ] Order: identifier, order date, customer, items and status; map to the `orders` table.
@@ -25,7 +25,7 @@ Catalog entities and repositories have been implemented; verification of the new
 - [ ] Enforce at least one OrderItem per saved order.
 - [ ] OrderItem: identifier, quantity, price at purchase and mandatory order/product references; explicit product fetch.
 - [ ] OrderStatus: CREATED, PAID, SHIPPED, CANCELLED; store as a string.
-- [ ] Verify product images are persisted in the `product_images` collection table.
+- [x] Verify product images are persisted in the `product_images` collection table.
 
 ## 3. Repository queries
 
@@ -37,6 +37,7 @@ Catalog entities and repositories have been implemented; verification of the new
 | PromotionRepository | Active on a given date | Code; starts after; ends before; no end date; active today |
 | OrderItemRepository (optional) | — | Order ID; product ID; minimum quantity |
 
+- [x] Verify required and optional CategoryRepository and ProductRepository queries.
 - [ ] Implement all required repository queries.
 - [ ] Implement applicable optional queries.
 - [ ] Demonstrate the N+1 solution with `@EntityGraph` or JPQL `JOIN FETCH` in the order-status query.

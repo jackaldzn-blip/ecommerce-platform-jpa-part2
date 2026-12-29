@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -13,6 +14,9 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "products")
@@ -45,6 +49,27 @@ public class Product {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
+
+    @Setter(AccessLevel.NONE)
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "products_promotions",
+            joinColumns = @JoinColumn(name = "product_id"),
+            inverseJoinColumns = @JoinColumn(name = "promotion_id"))
+    private Set<Promotion> promotions = new HashSet<>();
+
+    public void addPromotion(Promotion promotion) {
+        Objects.requireNonNull(promotion, "promotion");
+        if (promotions.add(promotion)) {
+            promotion.getProducts().add(this);
+        }
+    }
+
+    public void removePromotion(Promotion promotion) {
+        Objects.requireNonNull(promotion, "promotion");
+        if (promotions.remove(promotion)) {
+            promotion.getProducts().remove(this);
+        }
+    }
 
     public Product(String name, BigDecimal price, Category category) {
         this.name = name;
