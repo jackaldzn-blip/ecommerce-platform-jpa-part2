@@ -7,9 +7,12 @@
 
 - [x] Preserve the completed Part 1 baseline and original Git history in the individual repository.
 - [x] Create and push the Part 2 feature branch.
-- [ ] Start the application and verify the database connection before implementing new entities.
+- [x] Start the application and verify the database connection before implementing new entities.
+- [x] Run the inherited Part 1 Maven verification build (BUILD SUCCESS).
 
 ## 2. Entities and ORM mapping
+
+Catalog entities and repositories have been implemented; verification of the new code is pending.
 
 - [ ] Category: identifier and name.
 - [ ] Product: identifier, name, image URL collection, price and mandatory category.
