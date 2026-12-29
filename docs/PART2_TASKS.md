@@ -12,13 +12,13 @@
 
 ## 2. Entities and ORM mapping
 
-Catalog development passed local Maven verification. Promotions have been implemented; local verification is pending.
+Catalog and promotion development passed local Maven verification. Orders and order items have been implemented; local verification is pending.
 
 - [x] Category: identifier and name.
 - [x] Product: identifier, name, image URL collection, price and mandatory category.
 - [x] Product → Category: explicit fetch strategy and `category_id`; optional inverse products collection.
-- [ ] Promotion: identifier, unique code, start and end dates.
-- [ ] Product ↔ Promotion: Product owns the join table `products_promotions` (product_id, promotion_id), explicit fetch and no CascadeType.ALL.
+- [x] Promotion: identifier, unique code, start and end dates.
+- [x] Product ↔ Promotion: Product owns the join table `products_promotions` (product_id, promotion_id), explicit fetch and no CascadeType.ALL.
 - [ ] Order: identifier, order date, customer, items and status; map to the `orders` table.
 - [ ] Order → Customer: mandatory many-to-one with `customer_id` and explicit fetch.
 - [ ] Order ↔ OrderItem: bidirectional mapping with OrderItem owning `order_id`, correct mappedBy, cascading, orphan removal and explicit collection fetch.
@@ -38,6 +38,7 @@ Catalog development passed local Maven verification. Promotions have been implem
 | OrderItemRepository (optional) | — | Order ID; product ID; minimum quantity |
 
 - [x] Verify required and optional CategoryRepository and ProductRepository queries.
+- [x] Verify required and optional PromotionRepository queries.
 - [ ] Implement all required repository queries.
 - [ ] Implement applicable optional queries.
 - [ ] Demonstrate the N+1 solution with `@EntityGraph` or JPQL `JOIN FETCH` in the order-status query.
