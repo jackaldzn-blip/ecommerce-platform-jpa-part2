@@ -2,8 +2,8 @@
 
 This repository is Anas Mokayad's individual continuation of the Group 4 Part 1 workshop.
 
-- `main` retains the completed Part 1 baseline.
-- `feature/jpa-part2` is the development and submission branch.
+- `main` contains the completed and verified Part 2 implementation.
+- `feature/jpa-part2` is retained as the original development and submission branch.
 - Record progress in [docs/PART2_TASKS.md](docs/PART2_TASKS.md).
 - Preserve the Part 1 contribution history and avoid rewriting shared history.
 - Commit each major implementation step separately; do not commit credentials, IDE files or generated output.

@@ -4,7 +4,7 @@ Individual workshop by **Anas Mokayad**. This part extends the completed Part 1 
 
 ## Project history
 
-Part 1 was developed by Group 4 (Anas, Jay, Tuku, Carl and Padma) in the [original team repository](https://github.com/jackaldzn-blip/ecommerce-platform-jpa). Its source code, commit history and documentation are preserved in this repository. The `main` branch is the completed Part 1 baseline; Part 2 development takes place on `feature/jpa-part2`.
+Part 1 was developed by Group 4 (Anas, Jay, Tuku, Carl and Padma) in the [original team repository](https://github.com/jackaldzn-blip/ecommerce-platform-jpa). Its source code, commit history and documentation are preserved in this repository. Part 2 was developed on `feature/jpa-part2` and merged into `main` after verification. The feature branch is retained for submission, and the Part 1 baseline remains preserved in the Git history.
 
 - [Part 2 tasks and progress](docs/PART2_TASKS.md)
 - [Part 2 workshop report](docs/PART2_REPORT.md)
