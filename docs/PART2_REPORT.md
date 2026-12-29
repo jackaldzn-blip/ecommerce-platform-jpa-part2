@@ -5,7 +5,15 @@
 
 ## Objective
 
-Extend the Part 1 customer persistence model with product categories, promotions and orders. The existing Group 4 source code, history and report are preserved in the individual repository. Part 2 is developed on a separate branch.
+Extend the Part 1 customer persistence model with product categories, promotions and orders. The existing Group 4 source code, history and report are preserved in the individual repository. Part 2 was developed on a separate branch.
+
+## Implementation Summary
+
+I continued from our Group 4 Part 1 project in a separate individual repository, preserving the existing entities and Git history. I extended the persistence layer to support categories, products, promotions, orders and order items.
+
+With AI assistance, I implemented the JPA relationships, including ownership, cascading, orphan removal and lazy fetching, as well as the required and optional repository queries. I used JPQL JOIN FETCH to avoid the N+1 problem when loading order items and added automatic data seeding with duplicate prevention.
+
+I performed local verification after each development phase and verified the MySQL schema, which contained ten tables, three categories and six products. The completed feature branch was then merged into `main` and retained for submission.
 
 ## Implementation
 
