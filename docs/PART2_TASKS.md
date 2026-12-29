@@ -12,19 +12,19 @@
 
 ## 2. Entities and ORM mapping
 
-Catalog and promotion development passed local Maven verification. Orders and order items have been implemented; local verification is pending.
+Catalog, promotions and order management passed local Maven verification. Data seeding has been implemented; local verification is pending.
 
 - [x] Category: identifier and name.
 - [x] Product: identifier, name, image URL collection, price and mandatory category.
 - [x] Product → Category: explicit fetch strategy and `category_id`; optional inverse products collection.
 - [x] Promotion: identifier, unique code, start and end dates.
 - [x] Product ↔ Promotion: Product owns the join table `products_promotions` (product_id, promotion_id), explicit fetch and no CascadeType.ALL.
-- [ ] Order: identifier, order date, customer, items and status; map to the `orders` table.
-- [ ] Order → Customer: mandatory many-to-one with `customer_id` and explicit fetch.
-- [ ] Order ↔ OrderItem: bidirectional mapping with OrderItem owning `order_id`, correct mappedBy, cascading, orphan removal and explicit collection fetch.
-- [ ] Enforce at least one OrderItem per saved order.
-- [ ] OrderItem: identifier, quantity, price at purchase and mandatory order/product references; explicit product fetch.
-- [ ] OrderStatus: CREATED, PAID, SHIPPED, CANCELLED; store as a string.
+- [x] Order: identifier, order date, customer, items and status; map to the `orders` table.
+- [x] Order → Customer: mandatory many-to-one with `customer_id` and explicit fetch.
+- [x] Order ↔ OrderItem: bidirectional mapping with OrderItem owning `order_id`, correct mappedBy, cascading, orphan removal and explicit collection fetch.
+- [x] Enforce at least one OrderItem per saved order.
+- [x] OrderItem: identifier, quantity, price at purchase and mandatory order/product references; explicit product fetch.
+- [x] OrderStatus: CREATED, PAID, SHIPPED, CANCELLED; store as a string.
 - [x] Verify product images are persisted in the `product_images` collection table.
 
 ## 3. Repository queries
@@ -39,9 +39,9 @@ Catalog and promotion development passed local Maven verification. Orders and or
 
 - [x] Verify required and optional CategoryRepository and ProductRepository queries.
 - [x] Verify required and optional PromotionRepository queries.
-- [ ] Implement all required repository queries.
-- [ ] Implement applicable optional queries.
-- [ ] Demonstrate the N+1 solution with `@EntityGraph` or JPQL `JOIN FETCH` in the order-status query.
+- [x] Implement all required repository queries.
+- [x] Implement applicable optional queries.
+- [x] Demonstrate the N+1 solution with `@EntityGraph` or JPQL `JOIN FETCH` in the order-status query.
 
 ## 4. Data seeding
 
@@ -51,8 +51,8 @@ Catalog and promotion development passed local Maven verification. Orders and or
 
 ## 5. Verification and submission
 
-- [ ] Verify entity constraints, mapping ownership, cascading, orphan removal, required repository methods and the order business rule.
-- [ ] Verify recorded purchase prices are independent of later product price changes.
+- [x] Verify entity constraints, mapping ownership, cascading, orphan removal, required repository methods and the order business rule.
+- [x] Verify recorded purchase prices are independent of later product price changes.
 - [ ] Verify the N+1 loading strategy and idempotent data seeding.
 - [ ] Run Maven verification and record actual results.
 - [ ] Run the application with the MySQL profile and inspect the generated schema and seeded data.

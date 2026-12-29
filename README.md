@@ -42,6 +42,12 @@ $env:DB_PASSWORD = $credential.GetNetworkCredential().Password
 
 The existing MySQL profile uses Hibernate schema update for development. Do not commit credentials. Remove the password from the current PowerShell session with `Remove-Item Env:DB_PASSWORD` when finished.
 
+## Demo catalog
+
+On startup, the application ensures three sample categories and six products exist. Categories are created first, and products are checked by name and category before insertion. Existing data is not overwritten. The default H2 database is recreated at each startup; MySQL retains its data between runs.
+
+The seed is enabled by default for development and disabled in the default automated test configuration. To disable it for a local run, set `APP_SEED_ENABLED=false` in your environment.
+
 ## Scope
 
 Part 2 focuses on JPA entities, relationships, repositories, initial data and persistence verification. REST APIs, services and a user interface are outside the current workshop scope.
